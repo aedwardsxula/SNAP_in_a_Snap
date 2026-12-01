@@ -7,6 +7,8 @@ object GroceryData {
     // This is just sample grocery data for now.
     // More items will be added and the data will be updated later.
 
+
+
     val items = listOf(
 
         // Fruits
@@ -51,6 +53,7 @@ object GroceryData {
         GroceryItem("Orange Juice", 3.99, "Orange juice", "Snacks & Drinks"),
         GroceryItem("Apple Juice", 2.99, "Apple juice", "Snacks & Drinks")
     )
+
 
     fun getAllItems(): List<GroceryItem> {
         return items
