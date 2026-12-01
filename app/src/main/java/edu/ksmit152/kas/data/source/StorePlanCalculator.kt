@@ -1,5 +1,4 @@
 package edu.ksmit152.kas.data
-import edu.ksmit152.kas.data.model.GroceryItem
 import edu.ksmit152.kas.data.model.StorePlan
 import edu.ksmit152.kas.data.source.StoreData
 

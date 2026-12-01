@@ -27,14 +27,51 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import edu.ksmit152.kas.data.StorePlanCalculator
+import edu.ksmit152.kas.ui.feature.home.components.OneStorePlanScreen
 import edu.ksmit152.kas.ui.theme.KASTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val testShoppingList = listOf(
+            "Bananas",
+            "Apples",
+            "Whole Milk",
+            "Large Eggs",
+            "Butter"
+        )
+
+        val results = StorePlanCalculator.calculatePlans(testShoppingList)
+
+        results.forEachIndexed { index, plan ->
+            println("Rank: ${index + 1}")
+            println("Store: ${plan.store.name}")
+            println("Grocery subtotal: $${plan.groceryTotal}")
+            println("Travel cost: $${plan.travelCost}")
+            println("Total: $${plan.totalCost}")
+            println("----------------------")
+        }
 
         enableEdgeToEdge()
         setContent {
+            setContent {
+                OneStorePlanScreen(
+                    groceryItems = listOf(
+                        "Bananas",
+                        "Apples",
+                        "Whole Milk",
+                        "Large Eggs",
+                        "Butter"
+                    ),
+                    onChoosePlan = { selectedPlan ->
+                        println("Selected store: ${selectedPlan.store.name}")
+                        println("Selected total: ${selectedPlan.totalCost}")
+                    },
+                    onBack = {
+                        println("Back button clicked")
+                    }
+                )
+            }
             KASTheme {
 
                 var selectedItems by remember { mutableStateOf(setOf<Int>()) }
