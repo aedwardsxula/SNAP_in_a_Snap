@@ -55,22 +55,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             setContent {
-                OneStorePlanScreen(
-                    groceryItems = listOf(
-                        "Bananas",
-                        "Apples",
-                        "Whole Milk",
-                        "Large Eggs",
-                        "Butter"
-                    ),
-                    onChoosePlan = { selectedPlan ->
-                        println("Selected store: ${selectedPlan.store.name}")
-                        println("Selected total: ${selectedPlan.totalCost}")
-                    },
-                    onBack = {
-                        println("Back button clicked")
-                    }
-                )
+                
             }
             KASTheme {
 

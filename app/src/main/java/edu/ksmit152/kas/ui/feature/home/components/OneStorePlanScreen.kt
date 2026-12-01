@@ -181,19 +181,118 @@ fun StorePlanCard(
             }
 
             if (expanded) {
+
                 HorizontalDivider(color = Border)
 
                 Spacer(modifier = Modifier.height(10.dp))
 
                 Text(
-                    text = "Store details will appear here.",
+                    text = "Your Grocery Items",
+                    fontWeight = FontWeight.Bold,
                     color = DarkText
                 )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                plan.purchasedItems.forEach { item ->
+
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 5.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+
+                        Text(
+                            text = item.name,
+                            color = DarkText
+                        )
+
+                        Text(
+                            text = formatPrice(item.price),
+                            fontWeight = FontWeight.Medium,
+                            color = DarkText
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                HorizontalDivider(color = Border)
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                PriceRow(
+                    label = "Grocery subtotal",
+                    amount = plan.groceryTotal
+                )
+
+                PriceRow(
+                    label = "Estimated travel",
+                    amount = plan.travelCost
+                )
+
+                HorizontalDivider(color = Border)
+
+                PriceRow(
+                    label = "Total cost",
+                    amount = plan.totalCost,
+                    isTotal = true
+                )
+
+                Spacer(modifier = Modifier.height(14.dp))
+
+                Button(
+                    onClick = {
+                        onChoosePlan(plan)
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(50.dp),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Purple
+                    )
+                ) {
+                    Text(
+                        text = "Choose This Plan",
+                        fontWeight = FontWeight.Bold
+                    )
+                }
             }
         }
     }
 }
 
+@Composable
+fun PriceRow(
+    label: String,
+    amount: Double,
+    isTotal: Boolean = false
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 6.dp),
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Text(
+            text = label,
+            color = DarkText,
+            fontWeight = if (isTotal)
+                FontWeight.Bold
+            else
+                FontWeight.Normal
+        )
+
+        Text(
+            text = formatPrice(amount),
+            color = if (isTotal) Purple else DarkText,
+            fontWeight = FontWeight.Bold
+        )
+    }
+}
 
 private fun formatPrice(amount: Double): String {
     return String.format(Locale.US, "$%.2f", amount)
