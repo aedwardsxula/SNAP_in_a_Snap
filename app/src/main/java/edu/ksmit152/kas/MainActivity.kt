@@ -26,11 +26,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import edu.ksmit152.kas.data.StorePlanCalculator
 import edu.ksmit152.kas.ui.theme.KASTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         enableEdgeToEdge()
         setContent {
             KASTheme {
@@ -38,11 +40,7 @@ class MainActivity : ComponentActivity() {
                 var selectedItems by remember { mutableStateOf(setOf<Int>()) }
                 Scaffold(modifier = Modifier.fillMaxSize()
                     ) { innerPadding ->
-                    Greeting(
-
-                        name = "BeAndroid",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                   GroceryScreen()
                 }
             }
         }
